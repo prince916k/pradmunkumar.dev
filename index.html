@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradumn Kumar — Developer & Specialist</title>
+<meta name="description" content="Pradumn Kumar — Software Developer, Security Specialist & Operations Manager. Calgary, Alberta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#04060a;
+  --bg2:#07090f;
+  --ink:#f0f2f8;
+  --ink2:#8a93ab;
+  --ink3:#3e4560;
+  --hot:#ff2d6b;
+  --cool:#00e5ff;
+  --gold:#ffd166;
+  --card:#0a0d16;
+  --border:rgba(255,255,255,0.07);
+  --glow-hot:0 0 40px rgba(255,45,107,0.3);
+  --glow-cool:0 0 40px rgba(0,229,255,0.2);
+}
+ 
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none}
+ 
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:9000}
+ 
+/* CURSOR */
+#dot{position:fixed;width:8px;height:8px;background:var(--hot);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;mix-blend-mode:screen}
+#ring{position:fixed;width:32px;height:32px;border:1px solid var(--hot);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .2s,height .2s,opacity .2s}
+.hoverable:hover ~ #dot,a:hover ~ #dot{transform:translate(-50%,-50%) scale(2)}
+ 
+/* SCAN LINE */
+.scanline{position:fixed;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,45,107,.4),transparent);pointer-events:none;z-index:8999;animation:scan 6s linear infinite}
+@keyframes scan{0%{top:-2px}100%{top:100vh}}
+ 
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem}
+.ld-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);letter-spacing:.08em;background:linear-gradient(135deg,var(--hot),var(--cool));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glitch 2s infinite}
+.ld-mono{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink3)}
+.ld-bar{width:240px;height:1px;background:var(--border);overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--hot),var(--cool));width:0;animation:fill 2s ease forwards}
+@keyframes fill{to{width:100%}}
+@keyframes glitch{0%,85%,100%{transform:none;filter:none}87%{transform:translate(-4px,2px) skewX(-2deg);filter:hue-rotate(80deg)}90%{transform:translate(4px,-1px) skewX(1deg);filter:hue-rotate(-80deg)}93%{transform:translate(-2px,1px)}96%{transform:none}}
+ 
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;border-bottom:1px solid var(--border);background:rgba(4,6,10,.85);backdrop-filter:blur(24px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.18em;color:var(--hot)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .25s;cursor:none}
+.nav-links a span{color:var(--hot);margin-right:.3rem;font-size:.6rem}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-pill{display:flex;align-items:center;gap:.6rem;border:1px solid rgba(34,197,94,.2);padding:.4rem .9rem;border-radius:30px;background:rgba(34,197,94,.05)}
+.nav-pill-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:blink 2s infinite}
+.nav-pill-text{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(34,197,94,.8);letter-spacing:.08em}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:3px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:.3s}
+ 
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;padding-top:65px}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 5rem 3.5rem;border-right:1px solid var(--border);position:relative}
+.hero-tag{display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
+.hero-tag-line{width:36px;height:1px;background:var(--hot)}
+.hero-tag-text{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(5.5rem,11vw,10.5rem);line-height:.88;letter-spacing:-.01em}
+h1 .ghost{-webkit-text-stroke:1.5px rgba(240,242,248,.25);color:transparent;display:block;animation:fadeUp .8s .4s both}
+h1 .solid{color:var(--ink);display:block;animation:fadeUp .8s .55s both}
+h1 .accent{color:var(--hot);display:block;animation:fadeUp .8s .7s both}
+.hero-sub{margin-top:2rem;color:var(--ink2);font-size:1.05rem;line-height:1.8;font-weight:300;max-width:420px;animation:fadeUp .8s .85s both}
+.hero-sub b{color:var(--cool);font-weight:500}
+.hero-roles{margin:1.8rem 0;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink2);animation:fadeUp .8s 1s both}
+.role-cursor{color:var(--hot);animation:blink .65s infinite}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s 1.1s both}
+.btn-hot{display:inline-flex;align-items:center;gap:.6rem;background:var(--hot);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:.85rem 1.8rem;border-radius:2px;text-decoration:none;transition:all .3s;box-shadow:var(--glow-hot);cursor:none}
+.btn-hot:hover{background:#ff0051;transform:translateY(-3px);box-shadow:0 0 70px rgba(255,45,107,.5)}
+.btn-outline{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);color:var(--ink2);font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1.8rem;border-radius:2px;text-decoration:none;transition:all .3s;cursor:none}
+.btn-outline:hover{border-color:var(--cool);color:var(--cool);box-shadow:var(--glow-cool);transform:translateY(-3px)}
+.hero-r{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5rem 3rem;gap:2.5rem}
+.avatar-frame{position:relative;width:280px;height:280px}
+.af-inner{width:100%;height:100%;border:1px solid rgba(255,45,107,.2);background:linear-gradient(135deg,rgba(255,45,107,.07),rgba(0,229,255,.05));display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}
+.af-inner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,.018) 28px,rgba(255,255,255,.018) 29px),repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(255,255,255,.018) 28px,rgba(255,255,255,.018) 29px)}
+.af-letters{font-family:'Bebas Neue',sans-serif;font-size:7rem;color:var(--hot);text-shadow:0 0 80px rgba(255,45,107,.6);z-index:1;line-height:1;animation:float 5s ease-in-out infinite}
+.af-subtitle{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.25em;color:var(--ink3);z-index:1;text-transform:uppercase}
+.c-tl,.c-tr,.c-bl,.c-br{position:absolute;width:16px;height:16px;border-color:var(--hot);border-style:solid}
+.c-tl{top:8px;left:8px;border-width:1.5px 0 0 1.5px}
+.c-tr{top:8px;right:8px;border-width:1.5px 1.5px 0 0}
+.c-bl{bottom:8px;left:8px;border-width:0 0 1.5px 1.5px}
+.c-br{bottom:8px;right:8px;border-width:0 1.5px 1.5px 0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);width:100%}
+.hs{background:var(--card);padding:1.3rem 1.5rem}
+.hs-n{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1;color:var(--cool)}
+.hs-l{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-top:.2rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-scroll{position:absolute;bottom:2rem;right:3rem;writing-mode:vertical-lr;display:flex;align-items:center;gap:.8rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--hot),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+ 
+/* ABOUT */
+#about{border-top:1px solid var(--border);display:grid;grid-template-columns:56px 1fr}
+.side-bar{border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.side-text{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink3)}
+.about-body{display:grid;grid-template-columns:1fr 1fr}
+.ab-left{padding:5rem 4rem;border-right:1px solid var(--border)}
+.ab-right{padding:5rem 3rem;display:flex;flex-direction:column;gap:2.2rem}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.2em;color:var(--hot);margin-bottom:.8rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5.5vw,5rem);line-height:.9;letter-spacing:.01em;margin-bottom:2rem}
+.sec-title em{color:var(--hot);font-style:normal}
+.body-p{color:var(--ink2);font-size:.975rem;line-height:1.9;font-weight:300;margin-bottom:1.2rem}
+.body-p strong{color:var(--ink);font-weight:500}
+.info-row{padding-bottom:1.8rem;border-bottom:1px solid var(--border)}
+.ir-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.ir-val{font-size:.925rem;color:var(--ink)}
+.ir-val a{color:var(--cool);text-decoration:none;transition:color .2s}
+.ir-val a:hover{color:var(--hot)}
+ 
+/* SKILLS */
+#skills{border-top:1px solid var(--border);padding:6rem 3.5rem}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.sec-header-right{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.12em;color:var(--ink3)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.sk-block{background:var(--card);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:background .3s;cursor:none}
+.sk-block::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--hot),var(--cool));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sk-block:hover{background:#0e1120}
+.sk-block:hover::after{transform:scaleX(1)}
+.sk-cat{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--hot);margin-bottom:1.2rem;display:flex;align-items:center;gap:.4rem}
+.sk-cat::before{content:'▸';font-size:.65rem}
+.sk-items{display:flex;flex-direction:column;gap:.45rem}
+.sk-item{font-size:.875rem;color:var(--ink2);padding:.32rem .6rem;border-left:2px solid transparent;transition:all .22s;cursor:default}
+.sk-item:hover{border-left-color:var(--cool);color:var(--ink);padding-left:.9rem}
+ 
+/* EXPERIENCE */
+#experience{border-top:1px solid var(--border);padding:6rem 3.5rem}
+.exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);margin-top:3.5rem}
+.exp-card{background:var(--card);display:grid;grid-template-columns:56px 1fr 160px;gap:0;position:relative;overflow:hidden;cursor:none;transition:background .3s}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--hot),var(--cool));transform:scaleY(0);transform-origin:top;transition:transform .45s ease}
+.exp-card:hover{background:#0b0e1c}
+.exp-card:hover::before{transform:scaleY(1)}
+.exp-index{display:flex;align-items:flex-start;justify-content:center;padding:2.5rem 0;border-right:1px solid var(--border)}
+.exp-index-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--ink3);transition:color .3s}
+.exp-card:hover .exp-index-num{color:rgba(255,45,107,.35)}
+.exp-body{padding:2.5rem 2.5rem}
+.exp-role{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.02em;color:var(--ink);line-height:1.1;margin-bottom:.3rem}
+.exp-company{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cool);margin-bottom:1.3rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.exp-bullets li{color:var(--ink2);font-size:.875rem;line-height:1.65;padding-left:1.2rem;position:relative;font-weight:300}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--hot);font-size:.75rem;top:.05em}
+.exp-side{border-left:1px solid var(--border);padding:2.5rem 1.5rem;display:flex;flex-direction:column;gap:.8rem;align-items:flex-end}
+.exp-date{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--ink3);text-align:right;line-height:1.6}
+.exp-badge{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;border-radius:1px;white-space:nowrap}
+.eb-dev{background:rgba(0,229,255,.08);color:var(--cool);border:1px solid rgba(0,229,255,.15)}
+.eb-mgmt{background:rgba(255,209,102,.08);color:var(--gold);border:1px solid rgba(255,209,102,.15)}
+.eb-sec{background:rgba(255,45,107,.08);color:var(--hot);border:1px solid rgba(255,45,107,.15)}
+ 
+/* EDUCATION */
+#education{border-top:1px solid var(--border);padding:6rem 3.5rem;background:var(--bg2)}
+.edu-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3.5rem}
+.edu-card{background:var(--card);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;cursor:none}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--hot),var(--cool))}
+.edu-card:hover{background:#0e1120}
+.edu-year{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:.8rem}
+.edu-school{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.02em;color:var(--ink);margin-bottom:.4rem}
+.edu-degree{color:var(--cool);font-size:.9rem;font-weight:400;margin-bottom:1.4rem}
+.edu-desc{color:var(--ink2);font-size:.875rem;line-height:1.75;font-weight:300}
+ 
+/* CERTS */
+#certifications{border-top:1px solid var(--border);padding:5rem 3.5rem}
+.cert-track{display:flex;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.5rem;overflow-x:auto}
+.cert-track::-webkit-scrollbar{height:2px}
+.cert-track::-webkit-scrollbar-thumb{background:var(--hot)}
+.cert-card{background:var(--card);min-width:200px;padding:1.8rem 1.5rem;flex-shrink:0;transition:background .3s;cursor:none}
+.cert-card:hover{background:#0e1120}
+.cert-icon{font-size:1.5rem;margin-bottom:.8rem}
+.cert-name{font-size:.875rem;color:var(--ink);font-weight:500;line-height:1.4;margin-bottom:.4rem}
+.cert-date{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink3);letter-spacing:.1em}
+ 
+/* CONTACT */
+#contact{border-top:1px solid var(--border);padding:6rem 3.5rem}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;max-width:1100px}
+.contact-l .sec-title{margin-bottom:1.5rem}
+.contact-desc{color:var(--ink2);font-size:1rem;line-height:1.85;font-weight:300;margin-bottom:2.5rem;max-width:380px}
+.ci-list{display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2rem}
+.ci-item{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:.5rem}
+.ci-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
+.ci-v{font-size:.9rem;color:var(--ink2)}
+.ci-v a{color:var(--cool);text-decoration:none;transition:color .2s}
+.ci-v a:hover{color:var(--hot)}
+.socials{display:flex;gap:.75rem}
+.s-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border);border-radius:2px;color:var(--ink3);text-decoration:none;font-size:.85rem;font-family:'JetBrains Mono',monospace;font-weight:700;transition:all .3s;cursor:none}
+.s-btn:hover{border-color:var(--hot);color:var(--hot);box-shadow:var(--glow-hot);transform:translateY(-3px)}
+.contact-form{display:flex;flex-direction:column;gap:1.4rem}
+.cf-group{display:flex;flex-direction:column;gap:.5rem}
+.cf-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.cf-input,.cf-textarea{background:var(--card);border:1px solid var(--border);color:var(--ink);font-family:'Outfit',sans-serif;font-size:.95rem;padding:.9rem 1.1rem;border-radius:2px;outline:none;resize:none;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;width:100%}
+.cf-input::placeholder,.cf-textarea::placeholder{color:var(--ink3)}
+.cf-input:focus,.cf-textarea:focus{border-color:var(--cool);box-shadow:0 0 20px rgba(0,229,255,.07)}
+.cf-textarea{min-height:120px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-send{background:var(--hot);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:1rem 2rem;border:none;border-radius:2px;cursor:none;transition:all .3s;box-shadow:var(--glow-hot);display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%}
+.btn-send:hover{background:#ff0051;box-shadow:0 0 70px rgba(255,45,107,.5);transform:translateY(-2px)}
+.btn-send:disabled{opacity:.6;transform:none;cursor:not-allowed}
+.form-msg{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-align:center;padding:.8rem;border-radius:2px;display:none}
+.form-msg.success{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#22c55e;display:block}
+.form-msg.error{background:rgba(255,45,107,.08);border:1px solid rgba(255,45,107,.2);color:var(--hot);display:block}
+ 
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.8rem 3.5rem;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--ink3)}
+.footer-copy span{color:var(--hot)}
+.footer-built{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--ink3)}
+ 
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.rv-l.vis{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.rv-r.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+ 
+/* MOBILE */
+#mob-nav{display:none;position:fixed;inset:0;z-index:900;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+#mob-nav.open{display:flex}
+#mob-nav a{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.08em;color:var(--ink);text-decoration:none;transition:color .2s;cursor:none}
+#mob-nav a:hover{color:var(--hot)}
+#mob-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--ink);font-size:1.4rem;cursor:none}
+ 
+@media(max-width:1100px){
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .exp-card{grid-template-columns:48px 1fr}
+  .exp-side{display:none}
+  .edu-cards{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  nav{padding:1.1rem 1.5rem}
+  .nav-links{display:none}
+  .burger{display:flex}
+  #hero{grid-template-columns:1fr;padding-top:60px}
+  .hero-l{border-right:none;padding:3rem 1.5rem 2rem}
+  .hero-r{padding:2rem 1.5rem 4rem;border-top:1px solid var(--border)}
+  .avatar-frame{width:200px;height:200px}
+  .af-letters{font-size:5rem}
+  #about{grid-template-columns:1fr}
+  .side-bar{display:none}
+  .about-body{grid-template-columns:1fr}
+  .ab-left{border-right:none;padding:3.5rem 1.5rem}
+  .ab-right{padding:2rem 1.5rem 3.5rem}
+  #skills,#experience,#certifications,#education,#contact{padding:4rem 1.5rem}
+  .contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .cf-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;padding:1.5rem;text-align:center}
+  .hero-stats{max-width:360px}
+}
+@media(max-width:520px){
+  .skills-grid{grid-template-columns:1fr}
+  .sec-header{flex-direction:column;align-items:flex-start;gap:1rem}
+}
+</style>
+</head>
+<body>
+ 
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-text">PK</div>
+  <div class="ld-mono">Initializing portfolio...</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+ 
+<!-- CURSOR -->
+<div id="dot"></div>
+<div id="ring"></div>
+<div class="scanline"></div>
+ 
+<!-- MOBILE NAV -->
+<div id="mob-nav">
+  <button id="mob-close">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#skills" onclick="closeMob()">Skills</a>
+  <a href="#experience" onclick="closeMob()">Experience</a>
+  <a href="#education" onclick="closeMob()">Education</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+ 
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">PK</div>
+  <ul class="nav-links">
+    <li><a href="#about"><span>01</span>About</a></li>
+    <li><a href="#skills"><span>02</span>Skills</a></li>
+    <li><a href="#experience"><span>03</span>Experience</a></li>
+    <li><a href="#education"><span>04</span>Education</a></li>
+    <li><a href="#contact"><span>05</span>Contact</a></li>
+  </ul>
+  <div class="nav-right" style="display:flex;align-items:center;gap:1rem">
+    <div class="nav-pill">
+      <div class="nav-pill-dot"></div>
+      <div class="nav-pill-text">Open to Work</div>
+    </div>
+    <button class="burger" id="burgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="hero-tag">
+      <div class="hero-tag-line"></div>
+      <div class="hero-tag-text">Calgary, Alberta, Canada</div>
+    </div>
+    <h1>
+      <span class="ghost">PRAD</span>
+      <span class="solid">UMN</span>
+      <span class="accent">KUMAR</span>
+    </h1>
+    <p class="hero-sub">
+      <b>Software Developer</b> & <b>Tech Specialist</b> — building full-stack applications, securing infrastructure, and leading operations with precision.
+    </p>
+    <div class="hero-roles">
+      <span id="typed-text"></span><span class="role-cursor">_</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-hot">⚡ Hire Me</a>
+      <a href="#experience" class="btn-outline">View Work →</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="avatar-frame">
+      <div class="af-inner">
+        <div class="c-tl"></div><div class="c-tr"></div>
+        <div class="c-bl"></div><div class="c-br"></div>
+        <div class="af-letters">PK</div>
+        <div class="af-subtitle">Developer · Security · Ops</div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">2+</div><div class="hs-l">Years Exp.</div></div>
+      <div class="hs"><div class="hs-n">10+</div><div class="hs-l">Technologies</div></div>
+      <div class="hs"><div class="hs-n">5+</div><div class="hs-l">Certifications</div></div>
+      <div class="hs"><div class="hs-n">3</div><div class="hs-l">Domains</div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="side-bar"><div class="side-text">About Me</div></div>
+  <div class="about-body">
+    <div class="ab-left rv">
+      <div class="sec-num">// 01</div>
+      <h2 class="sec-title">WHO<br>I <em>AM</em></h2>
+      <p class="body-p">I'm a <strong>Software Developer & Tech Specialist</strong> based in Calgary, Alberta, with a diploma in Software Development from Bow Valley College. I combine full-stack engineering with real-world operations and security expertise.</p>
+      <p class="body-p">From crafting <strong>end-to-end React applications</strong> with Django back-ends to managing physical security operations and running a retail business — I operate at the intersection of code and execution.</p>
+      <p class="body-p">I write clean, scalable code and solve problems that matter. Whether it's securing infrastructure, shipping user-centered products, or managing a team — <strong>I deliver.</strong></p>
+    </div>
+    <div class="ab-right rv d2">
+      <div class="info-row">
+        <div class="ir-label">Location</div>
+        <div class="ir-val">Calgary, Alberta, Canada</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Email</div>
+        <div class="ir-val"><a href="mailto:pradumnkumar0504@gmail.com">pradumnkumar0504@gmail.com</a></div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Phone</div>
+        <div class="ir-val"><a href="tel:8259944280">825-994-4280</a></div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">LinkedIn</div>
+        <div class="ir-val"><a href="https://linkedin.com/in/pradumn-kumar" target="_blank">Pradumn Kumar</a></div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Status</div>
+        <div class="ir-val" style="color:#22c55e">● Available for hire</div>
+      </div>
+      <div class="info-row">
+        <div class="ir-label">Focus</div>
+        <div class="ir-val">Full-Stack Dev · Cybersecurity · Ops</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header rv">
+    <div>
+      <div class="sec-num">// 02</div>
+      <h2 class="sec-title" style="font-size:clamp(2.5rem,5vw,4rem);margin:0">SKILLS &amp;<br><em>TECHNOLOGIES</em></h2>
+    </div>
+    <div class="sec-header-right">8 DOMAINS · 30+ TOOLS</div>
+  </div>
+  <div class="skills-grid">
+    <div class="sk-block rv d1">
+      <div class="sk-cat">Languages</div>
+      <div class="sk-items">
+        <div class="sk-item">Python</div>
+        <div class="sk-item">Java</div>
+        <div class="sk-item">JavaScript / TypeScript</div>
+        <div class="sk-item">C++ &amp; C#</div>
+      </div>
+    </div>
+    <div class="sk-block rv d2">
+      <div class="sk-cat">Web Development</div>
+      <div class="sk-items">
+        <div class="sk-item">React.js / React Native</div>
+        <div class="sk-item">Node.js / Django</div>
+        <div class="sk-item">HTML · CSS</div>
+        <div class="sk-item">WordPress</div>
+      </div>
+    </div>
+    <div class="sk-block rv d3">
+      <div class="sk-cat">Databases</div>
+      <div class="sk-items">
+        <div class="sk-item">MySQL</div>
+        <div class="sk-item">PostgreSQL</div>
+        <div class="sk-item">MongoDB</div>
+      </div>
+    </div>
+    <div class="sk-block rv d4">
+      <div class="sk-cat">Cloud &amp; DevOps</div>
+      <div class="sk-items">
+        <div class="sk-item">AWS</div>
+        <div class="sk-item">Firebase</div>
+        <div class="sk-item">Docker</div>
+        <div class="sk-item">Git / GitHub</div>
+      </div>
+    </div>
+    <div class="sk-block rv d1">
+      <div class="sk-cat">Methodologies</div>
+      <div class="sk-items">
+        <div class="sk-item">Agile / Scrum</div>
+        <div class="sk-item">Kanban</div>
+        <div class="sk-item">Design Patterns</div>
+        <div class="sk-item">Software Architecture</div>
+      </div>
+    </div>
+    <div class="sk-block rv d2">
+      <div class="sk-cat">Cybersecurity</div>
+      <div class="sk-items">
+        <div class="sk-item">Secure Coding</div>
+        <div class="sk-item">Auth &amp; Encryption</div>
+        <div class="sk-item">CCTV / Access Control</div>
+        <div class="sk-item">Incident Response</div>
+      </div>
+    </div>
+    <div class="sk-block rv d3">
+      <div class="sk-cat">Operating Systems</div>
+      <div class="sk-items">
+        <div class="sk-item">Windows</div>
+        <div class="sk-item">Linux (Ubuntu)</div>
+        <div class="sk-item">CentOS</div>
+      </div>
+    </div>
+    <div class="sk-block rv d4">
+      <div class="sk-cat">Business Skills</div>
+      <div class="sk-items">
+        <div class="sk-item">Project Management</div>
+        <div class="sk-item">Team Leadership</div>
+        <div class="sk-item">Inventory &amp; Vendor Mgmt</div>
+        <div class="sk-item">Customer Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-header rv">
+    <div>
+      <div class="sec-num">// 03</div>
+      <h2 class="sec-title" style="font-size:clamp(2.5rem,5vw,4rem);margin:0">EXPERIENCE &amp;<br><em>PROJECTS</em></h2>
+    </div>
+    <div class="sec-header-right">3 ROLES · 2023–PRESENT</div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-card rv">
+      <div class="exp-index"><div class="exp-index-num">01</div></div>
+      <div class="exp-body">
+        <div class="exp-role">InPower — Capstone Project</div>
+        <div class="exp-company">Full-Stack Web Application · React + Django</div>
+        <ul class="exp-bullets">
+          <li>Led full-stack development for InPower, integrating React front-end with a robust Django back-end</li>
+          <li>Crafted visually engaging interfaces adhering to UX design principles and user-centered methodologies</li>
+          <li>Implemented advanced data processing, storage, and optimized business logic layers</li>
+          <li>Integrated stringent security protocols to safeguard user data and ensure confidentiality</li>
+          <li>Harmonized front-end and back-end to streamline workflows and drive user empowerment</li>
+        </ul>
+      </div>
+      <div class="exp-side">
+        <div class="exp-date">Nov 2023<br>— May 2024</div>
+        <div class="exp-badge eb-dev">Development</div>
+      </div>
+    </div>
+    <div class="exp-card rv d1">
+      <div class="exp-index"><div class="exp-index-num">02</div></div>
+      <div class="exp-body">
+        <div class="exp-role">Store Manager</div>
+        <div class="exp-company">Rundle Liquor Store · Calgary, AB</div>
+        <ul class="exp-bullets">
+          <li>Oversee daily store operations including inventory management and financial transactions</li>
+          <li>Handle deliveries, ensuring accurate stock intake, organization, and vendor coordination</li>
+          <li>Manage paperwork including invoices, vendor agreements, and financial records</li>
+          <li>Provide exceptional customer service and resolve inquiries promptly</li>
+          <li>Ensure compliance with liquor regulations, improving store efficiency through strategic planning</li>
+        </ul>
+      </div>
+      <div class="exp-side">
+        <div class="exp-date">Sep 2023<br>— Present</div>
+        <div class="exp-badge eb-mgmt">Management</div>
+      </div>
+    </div>
+    <div class="exp-card rv d2">
+      <div class="exp-index"><div class="exp-index-num">03</div></div>
+      <div class="exp-body">
+        <div class="exp-role">Security Officer — Enmax Vault Patrol</div>
+        <div class="exp-company">Commissionaires · Calgary, AB</div>
+        <ul class="exp-bullets">
+          <li>Conducted vigilant internal and external foot and mobile patrols to deter unauthorized entry and threats</li>
+          <li>Managed access control by verifying credentials, issuing badges, and enforcing site protocols</li>
+          <li>Responded to alarms, medical emergencies, and security disturbances, coordinating with law enforcement</li>
+          <li>Monitored CCTV systems and alarm panels to identify and address security breaches in real-time</li>
+          <li>Authored detailed incident reports and shift logs for legal and operational documentation</li>
+        </ul>
+      </div>
+      <div class="exp-side">
+        <div class="exp-date">May 2023<br>— Present</div>
+        <div class="exp-badge eb-sec">Security</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-header rv">
+    <div>
+      <div class="sec-num">// 04</div>
+      <h2 class="sec-title" style="font-size:clamp(2.5rem,5vw,4rem);margin:0">EDUCATION &amp;<br><em>BACKGROUND</em></h2>
+    </div>
+  </div>
+  <div class="edu-cards">
+    <div class="edu-card rv">
+      <div class="edu-year">Sep 2022 — Jun 2024</div>
+      <div class="edu-school">Bow Valley College</div>
+      <div class="edu-degree">Software Development Diploma — Calgary, Alberta, CA</div>
+      <p class="edu-desc">Proficiency in Python, Java, React, React Native, JavaScript, TypeScript, C#, and C++. Advanced software engineering principles, Agile methodologies (Scrum &amp; Kanban), database management (SQL + NoSQL), and problem-solving for complex challenges.</p>
+    </div>
+    <div class="edu-card rv d2">
+      <div class="edu-year">2006 — 2021</div>
+      <div class="edu-school">St. Joseph's School</div>
+      <div class="edu-degree">10th &amp; 12th Grade — Science Stream, India</div>
+      <p class="edu-desc">Completed comprehensive science education encompassing Physics, Chemistry, Biology, and Mathematics. Developed strong analytical thinking, scientific reasoning, and problem-solving foundations that underpin my engineering work today.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="rv">
+    <div class="sec-num">// 04b</div>
+    <h2 class="sec-title" style="font-size:clamp(2rem,4vw,3.5rem);margin:0 0 .5rem">LICENSES &amp; <em>CERTS</em></h2>
+  </div>
+  <div class="cert-track">
+    <div class="cert-card rv"><div class="cert-icon">🎓</div><div class="cert-name">Software Development Diploma</div><div class="cert-date">June 2024</div></div>
+    <div class="cert-card rv d1"><div class="cert-icon">🐍</div><div class="cert-name">Python Essentials</div><div class="cert-date">Oct 2023</div></div>
+    <div class="cert-card rv d2"><div class="cert-icon">🌐</div><div class="cert-name">Django Web Framework</div><div class="cert-date">Sep 2023</div></div>
+    <div class="cert-card rv d3"><div class="cert-icon">⚙️</div><div class="cert-name">Back-end Development</div><div class="cert-date">May 2023</div></div>
+    <div class="cert-card rv d4"><div class="cert-icon">🔀</div><div class="cert-name">Version Control (Git)</div><div class="cert-date">Jun 2023</div></div>
+    <div class="cert-card rv d5"><div class="cert-icon">🚑</div><div class="cert-name">First Aid Certification</div><div class="cert-date">Active</div></div>
+    <div class="cert-card rv"><div class="cert-icon">🚗</div><div class="cert-name">Class 4 Driving License</div><div class="cert-date">Active</div></div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-l rv-l">
+      <div class="sec-num">// 05</div>
+      <h2 class="sec-title" style="font-size:clamp(2.5rem,5vw,4.5rem)">LET'S<br><em>TALK</em></h2>
+      <p class="contact-desc">Have a project in mind, a role to fill, or just want to connect? I'd love to hear from you. Messages go straight to my inbox.</p>
+      <div class="ci-list">
+        <div class="ci-item">
+          <div class="ci-lbl">Email</div>
+          <div class="ci-v"><a href="mailto:pradumnkumar0504@gmail.com">pradumnkumar0504@gmail.com</a></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-lbl">Phone</div>
+          <div class="ci-v"><a href="tel:8259944280">825-994-4280</a></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-lbl">Location</div>
+          <div class="ci-v">Calgary, Alberta, Canada</div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-lbl">LinkedIn</div>
+          <div class="ci-v"><a href="https://linkedin.com/in/pradumn-kumar" target="_blank">Pradumn Kumar</a></div>
+        </div>
+      </div>
+      <div class="socials">
+        <a class="s-btn" href="mailto:pradumnkumar0504@gmail.com" title="Email">✉</a>
+        <a class="s-btn" href="https://linkedin.com/in/pradumn-kumar" target="_blank" title="LinkedIn">in</a>
+        <a class="s-btn" href="https://github.com" target="_blank" title="GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.02-.01-2-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.14 3 .4c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="rv-r d2">
+      <form class="contact-form" id="contactForm">
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Name *</label>
+            <input class="cf-input" type="text" name="from_name" placeholder="Your name" required>
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Email *</label>
+            <input class="cf-input" type="email" name="reply_to" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Subject</label>
+          <input class="cf-input" type="text" name="subject" placeholder="What's this about?">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Message *</label>
+          <textarea class="cf-textarea" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+        </div>
+        <div id="formMsg" class="form-msg"></div>
+        <button type="submit" class="btn-send" id="submitBtn">
+          <span id="btnText">Send Message</span>
+          <span>→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="footer-copy">© 2025 <span>Pradumn Kumar</span> · Calgary, Alberta</div>
+  <div class="footer-built">Built with precision ·&nbsp;<span style="color:var(--hot)">pradumnkumar0504@gmail.com</span></div>
+</footer>
+ 
+<script>
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    l.style.opacity='0';
+    setTimeout(()=>l.style.display='none',600);
+  },2000);
+});
+ 
+// ── CURSOR ──
+const dot=document.getElementById('dot');
+const ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  dot.style.left=mx+'px';dot.style.top=my+'px';
+  document.documentElement.style.setProperty('--cx',mx+'px');
+  document.documentElement.style.setProperty('--cy',my+'px');
+});
+(function lerp(){
+  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(lerp);
+})();
+document.querySelectorAll('a,button,.sk-block,.exp-card,.edu-card,.cert-card,.s-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.opacity='0.9';ring.style.borderColor='var(--cool)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.opacity='0.5';ring.style.borderColor='var(--hot)'});
+});
+ 
+// ── TYPING ──
+const roles=['Software Developer','Full-Stack Engineer','Security Specialist','Operations Manager','React Developer','Problem Solver'];
+let ri=0,ci=0,del=false;
+const typed=document.getElementById('typed-text');
+function typeIt(){
+  const r=roles[ri];
+  typed.textContent=del?r.slice(0,ci-1):r.slice(0,ci+1);
+  del?ci--:ci++;
+  if(!del&&ci===r.length){del=true;setTimeout(typeIt,1600);return}
+  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  setTimeout(typeIt,del?45:75);
+}
+typeIt();
+ 
+// ── SCROLL REVEAL ──
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+ 
+// ── ACTIVE NAV ──
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-180)cur=s.id});
+  nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+ 
+// ── MOBILE NAV ──
+document.getElementById('burgerBtn').addEventListener('click',()=>document.getElementById('mob-nav').classList.add('open'));
+document.getElementById('mob-close').addEventListener('click',()=>document.getElementById('mob-nav').classList.remove('open'));
+function closeMob(){document.getElementById('mob-nav').classList.remove('open')}
+ 
+// ── EMAILJS CONTACT FORM ──
+// To activate email sending:
+// 1. Go to https://www.emailjs.com and create a FREE account
+// 2. Add a Gmail service, connect pradumnkumar0504@gmail.com
+// 3. Create an email template — use variables: {{from_name}}, {{reply_to}}, {{subject}}, {{message}}
+// 4. Replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID below
+ 
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+ 
+(function(){
+  if(EMAILJS_PUBLIC_KEY!=='YOUR_PUBLIC_KEY'){
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }
+})();
+ 
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  const txt=document.getElementById('btnText');
+  const msg=document.getElementById('formMsg');
+  msg.className='form-msg';msg.style.display='none';
+ 
+  const name  = this.from_name.value.trim();
+  const email = this.reply_to.value.trim();
+  const subj  = this.subject.value.trim()||'New message from portfolio';
+  const body  = this.message.value.trim();
+ 
+  if(!name||!email||!body){
+    msg.textContent='Please fill in Name, Email, and Message.';
+    msg.className='form-msg error';return;
+  }
+ 
+  // If EmailJS not configured, open mailto as fallback
+  if(EMAILJS_PUBLIC_KEY==='YOUR_PUBLIC_KEY'){
+    const mailto=`mailto:pradumnkumar0504@gmail.com?subject=${encodeURIComponent(subj+' — from '+name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+body)}`;
+    window.location.href=mailto;
+    msg.textContent='✓ Opening your email client...';
+    msg.className='form-msg success';
+    return;
+  }
+ 
+  btn.disabled=true;txt.textContent='Sending...';
+  try{
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
+      from_name:name,reply_to:email,subject:subj,message:body,
+      to_email:'pradumnkumar0504@gmail.com'
+    });
+    msg.textContent='✓ Message sent! Pradumn will get back to you soon.';
+    msg.className='form-msg success';
+    this.reset();
+  }catch(err){
+    msg.textContent='✕ Something went wrong. Try emailing directly at pradumnkumar0504@gmail.com';
+    msg.className='form-msg error';
+  }finally{
+    btn.disabled=false;txt.textContent='Send Message';
+  }
+});
+</script>
+</body>
+</html>
